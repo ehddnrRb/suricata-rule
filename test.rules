@@ -1,0 +1,23 @@
+# HTTP TCP 통신 잡기
+alert tcp any any -> any 80 (msg:"HTTP Detection - korea.ac.kr";        content:"Host: korea.ac.kr";        http_header; sid:1000001; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - example.com";         content:"Host: example.com";         http_header; sid:1000002; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - httpbin.org";         content:"Host: httpbin.org";         http_header; sid:1000003; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - neverssl.com";        content:"Host: neverssl.com";        http_header; sid:1000004; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - example.org";         content:"Host: example.org";         http_header; sid:1000005; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - example.net";         content:"Host: example.net";         http_header; sid:1000006; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - mockbin.org";         content:"Host: mockbin.org";         http_header; sid:1000007; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - httpforever.com";     content:"Host: httpforever.com";     http_header; sid:1000008; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - testphp.vulnweb.com"; content:"Host: testphp.vulnweb.com"; http_header; sid:1000009; rev:1;)
+alert tcp any any -> any 80 (msg:"HTTP Detection - iana.org";            content:"Host: iana.org";            http_header; sid:1000010; rev:1;)
+
+# HTTPS TLS 통신 잡기
+alert tls any any -> any 443 (msg:"HTTPS Detection - korea.ac.kr";   tls_sni; content:"korea.ac.kr";   sid:1000011; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - google.com";    tls_sni; content:"google.com";    sid:1000012; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - github.com";    tls_sni; content:"github.com";    sid:1000013; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - naver.com";     tls_sni; content:"naver.com";     sid:1000014; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - daum.net";      tls_sni; content:"daum.net";      sid:1000015; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - youtube.com";   tls_sni; content:"youtube.com";   sid:1000016; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - wikipedia.org"; tls_sni; content:"wikipedia.org"; sid:1000017; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - apple.com";     tls_sni; content:"apple.com";     sid:1000018; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - microsoft.com"; tls_sni; content:"microsoft.com"; sid:1000019; rev:1;)
+alert tls any any -> any 443 (msg:"HTTPS Detection - amazon.com";    tls_sni; content:"amazon.com";    sid:1000020; rev:1;)
